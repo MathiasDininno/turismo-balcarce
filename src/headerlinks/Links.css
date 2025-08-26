@@ -1,0 +1,33 @@
+.cards-container {
+  display: flex;
+  gap: 8%;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10%;
+}
+
+.card {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  width: 24%;
+  height: 12rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.card img {
+  width: 58%;
+  height: 80%;
+  object-fit: cover;
+  display: block;
+  justify-self: center;
+}

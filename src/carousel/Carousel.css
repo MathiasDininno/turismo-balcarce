@@ -1,0 +1,155 @@
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-image {
+  display: none;
+  position: relative;
+  width: 100%;
+}
+
+.carousel-image.active {
+  display: block;
+}
+
+.carousel-image img {
+  width: 100%;
+  height: 50vh; /* altura relativa */
+  object-fit: cover;
+}
+
+/* Caja de info dentro de la imagen */
+.carousel-info-box {
+  position: absolute;
+  bottom: 14%;
+  left: 7%;
+  background-color: rgba(0, 0, 0, 0.438);
+  color: var(--color-text-alt);
+  padding: var(--space-3);
+  width: 35%; /* porcentaje pequeño */
+  height: 9rem;
+  border-radius: var(--radius);
+  box-sizing: border-box;
+}
+
+.titleCarousel{
+  color: var(--color-text-alt);
+  margin-bottom: var(--space-1);
+}
+
+.imgCarousel{
+  color: var(--color-text-alt);
+  width: 100%;
+}
+
+.carousel-info-box h3 {
+  margin: 0 0 var(--space-1) 0;
+}
+
+.carousel-info-box p {
+  margin: 0 0 var(--space-2) 0;
+  font-size: 0.9rem;
+}
+
+.btn-info {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-primary);
+  color: var(--color-text-alt);
+  text-decoration: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+.btn-info:hover {
+  opacity: 0.8;
+}
+
+/* Ocultar scroll en todos los navegadores */
+.places-container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+}
+
+.places-container {
+    -ms-overflow-style: none;  /* IE y Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+
+
+
+/* Controles del carrusel */
+.carousel-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.carousel-controls button {
+  background-color: var(--color-primary);
+  color: var(--color-text-alt);
+  border: none;
+  padding: var(--space-2);
+  cursor: pointer;
+  border-radius: var(--radius);
+  font-size: 1.2rem;
+  transition: opacity 0.3s;
+}
+
+.carousel-controls button:hover {
+  opacity: 0.8;
+}
+
+.carousel-dots {
+    background-color: var(--color-bg); /* centro blanco */
+    position: static; /* ya no es absoluta */
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2); /* separa del carrusel */
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-bg) !important; /* centro blanco */
+    border: 2px solid var(--color-primary); /* margen rosa */
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background-color: var(--color-secondary)!important; /* cuando está activo, el centro toma el color del borde */
+    border-color: var(--color-secondary); /* opcional: cambia el color del borde al activo */
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel-info-box {
+    width: 70%; /* más grande en móvil */
+    bottom: var(--space-2);
+    left: var(--space-2);
+    padding: var(--space-2);
+  }
+
+  .carousel-info-box p {
+    font-size: 0.8rem;
+  }
+
+  .btn-info {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.9rem;
+  }
+
+  .dot {
+        width: 10px;
+        height: 10px;
+    }
+}

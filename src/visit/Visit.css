@@ -1,0 +1,128 @@
+.places-wrapper {
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+.places-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0% 1%;
+}
+
+.places-header h2 {
+  font-size: 1.8rem;
+}
+
+.see-more {
+  font-size: 1rem;
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.see-more:hover {
+  text-decoration: underline;
+}
+
+/* Contenedor horizontal con scroll */
+.places-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth; /* Para que el scroll sea suave */
+  -webkit-overflow-scrolling: touch;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Cards */
+.place-card {
+  flex: 0 0 calc(100% / 3 - 1rem);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  min-width: calc(100% / 3 - 1rem);
+  transition: transform 0.3s ease;
+  height: 20rem;
+  position: relative; /* Necesario para posicionar título sobre la imagen */
+}
+
+.place-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.place-card h3 {
+  position: absolute; /* Superponer sobre la imagen */
+  bottom: 10px; /* Alineado cerca de la parte inferior */
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-text-alt);
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0;
+  pointer-events: none; /* Para que no interfiera con clicks en la card */
+}
+
+/* Puntos de navegación */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #bbb; /* corregido */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s; /* aquí también */
+}
+
+.dot.active {
+  background: #007BFF;
+}
+
+.todoVisitar {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.3s;
+}
+
+.todoVisitar::after {
+  content: '➔';
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.todoVisitar:hover {
+  color: var(--color-secondary);
+}
+
+
+
+/* Responsive */
+@media (max-width: 767px) {
+  .place-card {
+    min-width: 100%;
+    flex: 0 0 100%;
+    height: 260px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .place-card {
+    min-width: calc(100% / 2.5 - 1rem);
+  }
+}

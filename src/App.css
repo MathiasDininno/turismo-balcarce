@@ -1,38 +1,61 @@
-.App {
-  text-align: center;
+/* Import font */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700&display=swap');
+
+/* Variables globales */
+:root {
+  /* Colors */
+  --color-primary: #A73888;
+  --color-secondary: #D72390;
+  --color-bg: #fff;
+  --color-bg-secondary: #f7f7f7;
+
+  /* Text colors */
+  --color-text-primary: #242424;
+  --color-text-secondary: #6A6A6A;
+  --color-text-alt: #fff;
+
+  /* Font */
+  --font-family: 'Raleway', sans-serif;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+
+  /* Border radius */
+  --radius: 12px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Container utility */
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
 }
 
-.App-link {
-  color: #61dafb;
+/* Headings y párrafos */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
 }
