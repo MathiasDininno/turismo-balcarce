@@ -1,0 +1,88 @@
+.calendar-container {
+  padding: 20px;
+  font-family: var(--font-family, 'Raleway', sans-serif);
+  color: var(--color-text);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* mantiene el título centrado */
+  position: relative;
+  margin-bottom: 40px;
+}
+
+/* título */
+.calendar-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+/* botón atrás */
+.calendar-header .boton-atras {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.calendar-header .boton-atras:hover {
+  color: var(--color-accent);
+}
+
+/* contenido */
+.calendar-content {
+  display: flex;
+  justify-content: center;
+  margin-top: 13%;
+}
+
+/* link del calendario */
+.calendar-link {
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.calendar-link:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+.calendar-link:focus {
+  outline: 2px solid var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .calendar-header {
+    flex-direction: column;
+    align-items: center;
+    position: static;
+  }
+
+  .calendar-header .boton-atras {
+    position: static;
+    margin: 0 0 10px 0;
+    transform: none;
+  }
+
+  .calendar-title {
+    text-align: center;
+  }
+}

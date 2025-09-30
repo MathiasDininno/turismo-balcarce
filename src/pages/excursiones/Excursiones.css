@@ -1,0 +1,99 @@
+/* Excursiones.css */
+
+/* Container principal del componente */
+.excursiones-component {
+  padding: var(--space-6);
+  background: var(--color-bg-secondary);
+  font-family: var(--font-family);
+}
+
+/* Header */
+.excursiones-component__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.excursiones-component__btn-atras {
+  background-color: var(--color-primary);
+  color: var(--color-text-alt);
+  border: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.excursiones-component__btn-atras:hover {
+  background-color: var(--color-secondary);
+}
+
+.excursiones-component__title {
+  font-size: 2rem;
+  color: var(--color-text-primary);
+  text-align: center;
+  flex: 1;
+  font-weight: 700;
+}
+
+/* Filtros */
+.excursiones-component__filtros {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.excursiones-component__filtro-btn {
+  background: #ddd;
+  border: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.excursiones-component__filtro-btn.active,
+.excursiones-component__filtro-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-text-alt);
+}
+
+/* Grid de excursiones */
+.excursiones-component__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Tarjetas de excursiones */
+.excursiones-component__card {
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.excursiones-component__card:hover {
+  transform: translateY(-5px);
+}
+
+.excursiones-component__nombre {
+  font-size: 1.2rem;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.excursiones-component__detalle,
+.excursiones-component__duracion,
+.excursiones-component__contacto {
+  font-size: 0.9rem;
+  margin: var(--space-1) 0;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,79 @@
+.guias-container {
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+}
+
+/* Encabezado con botón y título */
+.guias-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* separa el botón a la izq y el título centrado */
+  margin-bottom: 2rem;
+}
+
+/* Botón Atrás */
+.btn-atras {
+  background: #2c3e50;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-atras:hover {
+  background: #34495e;
+}
+
+/* Título */
+.guias-title {
+  flex: 1;
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin: 0;
+}
+
+/* GRID y CARDS (ya estaba) */
+.guias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.guia-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 1.5rem;
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.guia-card:hover {
+  transform: translateY(-5px);
+}
+
+.guia-card h3 {
+  margin-bottom: 0.8rem;
+  color: #34495e;
+  font-size: 1.3rem;
+}
+
+.guia-card p {
+  margin: 0.4rem 0;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.guia-card a {
+  color: #2980b9;
+  text-decoration: none;
+}
+
+.guia-card a:hover {
+  text-decoration: underline;
+}

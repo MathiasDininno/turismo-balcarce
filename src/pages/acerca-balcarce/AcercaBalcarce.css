@@ -1,0 +1,117 @@
+.acerca-container {
+  width: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 65vh; /* un poco más alto para mayor impacto */
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+.hero-text h1 {
+  font-size: 3.5vw;
+  margin-bottom: 1vh;
+}
+
+.hero-text p {
+  font-size: 1.8vw;
+}
+
+/* Secciones de info */
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8vh; /* más espacio entre secciones */
+  padding: 5vh 5%;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: row;
+  gap: 5%; /* más espacio entre imagen y texto */
+  align-items: center;
+}
+
+.info-item img {
+  width: 62%; /* imagen más grande */
+  height: 28rem;
+  border-radius: 8px;
+}
+
+.info-text {
+  width: 40%; /* texto más tirado al costado */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra verticalmente */
+}
+
+.info-text h2 {
+  font-size: 2.5vw;
+  margin-bottom: 1vh;
+}
+
+.info-text p {
+  font-size: 1.4vw;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .info-item img {
+    width: 60%;
+  }
+  .info-text {
+    width: 38%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 40vh;
+  }
+
+  .hero-text h1 {
+    font-size: 6vw;
+  }
+
+  .hero-text p {
+    font-size: 3vw;
+  }
+
+  .info-item {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-item img,
+  .info-text {
+    width: 100%;
+  }
+
+  .info-text h2 {
+    font-size: 5vw;
+  }
+
+  .info-text p {
+    font-size: 3.5vw;
+  }
+}

@@ -1,0 +1,73 @@
+.postres-container {
+  padding: 20px;
+}
+
+.postres-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.postres-title {
+  font-size: 2rem;
+  color: #333;
+}
+
+.filtros-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filtro-btn {
+  background: #ddd;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.filtro-btn.active,
+.filtro-btn:hover {
+  background: #4caf50;
+  color: #fff;
+}
+
+.postres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.postre-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.postre-nombre {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.postre-direccion,
+.postre-horarios,
+.postre-contacto,
+.postre-ig {
+  font-size: 0.9rem;
+  margin: 4px 0;
+  color: #555;
+}
+
+.postres-header .btn-atras {
+  position: absolute;
+  left: 0;  /* 👈 siempre a la izquierda del título */
+}

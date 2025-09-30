@@ -1,56 +1,196 @@
-nav {
+/* Reset y variables globales se mantienen igual */
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-primary); /* cambio solicitado */
+  padding: var(--space-2) var(--space-6);
+  color: var(--color-text-alt);
+  position: relative;
+  border-bottom: 1px solid var(--color-bg-secondary);
+}
+
+.navbar-logo a {
+  color: var(--color-text-alt);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.navbar-item {
+  position: relative;
+  margin: 0 var(--space-4);
+}
+
+.navbar-item a,
+.navbar-item button {
+  color: var(--color-text-alt);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navbar-item button:focus {
+  outline: none;
+}
+
+/* Flechas para submenús */
+.arrow {
+  margin-left: var(--space-1);
+  font-size: 0.7rem;
+}
+
+/* Submenús */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--color-bg-secondary);
+  list-style: none;
+  min-width: 180px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.submenu li a {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.submenu li a:hover {
   background-color: var(--color-secondary);
   color: var(--color-text-alt);
-  display: flex;
-  justify-content: space-between; /* logo a la izquierda, links a la derecha */
-  align-items: center;
-  padding-block: var(--space-2);
-  padding-inline: var(--space-4);
+  transition: 0.3s;
 }
 
-/* Logo: ocupa solo el espacio que necesita */
-.logo-header img {
-  height: 2.5rem; 
-  max-width: 120px; /* evita que se haga gigante en pantallas grandes */
+.submenu.open {
+  display: block;
 }
 
-/* Links: se ajustan al espacio disponible */
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
+/* Botón hamburguesa */
+.navbar-hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
 }
 
-/* Estilo de los links */
-.nav-links li a {
-  text-decoration: none;
-  color: var(--color-text-alt);
-  font-weight: 500;
-  transition: opacity 0.3s;
+.navbar-hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--color-text-alt);
+  margin: 4px 0;
+  transition: 0.3s;
 }
 
-.nav-links li a:hover {
-  opacity: 0.8;
+.navbar-hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 11px);
 }
 
-/* Responsive para móvil: columna */
-@media (max-width: 768px) {
-  nav {
-    flex-direction: column; 
-    align-items: center;
-    gap: var(--space-2);
-  }
+.navbar-hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
 
-  .nav-links {
+.navbar-hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -10px);
+}
+
+/* Responsive */
+@media (max-width: 1005px) {
+  .navbar-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-primary);
     flex-direction: column;
-    gap: var(--space-2);
-    width: 100%;
+    display: none;
+    border-top: 1px solid var(--color-bg-secondary);
   }
 
-  .nav-links li a {
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .navbar-item {
+    margin: 0;
+    border-bottom: 1px solid var(--color-bg-secondary);
+  }
+
+  .submenu {
+    position: relative;
+    top: 0;
+    left: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .navbar-hamburger {
+    display: flex;
+  }
+}
+@media (max-width: 1005px) {
+  .navbar-menu {
+    background-color: var(--color-primary); /* fondo del menú */
+    padding: var(--space-2) 0;
+    border-top: none;
+    border-radius: 0; /* opcional: lo podemos redondear si querés */
+  }
+
+  .navbar-item {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin: 0;
+  }
+
+  .navbar-item a,
+  .navbar-item button {
+    text-decoration: none;
+    color: var(--color-text-alt);
     display: block;
     width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-weight: 500;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .navbar-item a:hover,
+  .navbar-item button:hover {
+    background-color: var(--color-secondary); /* hover con tu color secundario */
+  }
+
+  /* Submenús */
+  .submenu {
+    
+    background-color: var(--color-bg-secondary); /* subtone para submenú */
+    border-radius: var(--radius);
+  }
+
+  .submenu li a {
+    padding: var(--space-2) var(--space-4);
+    color: var(--color-text-primary);
+  }
+
+  .submenu li a:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-text-alt);
   }
 }

@@ -1,6 +1,6 @@
-import './Links.css'; // Asegurate de crear este archivo CSS
+import './Links.css';
 
-export default function Links () {
+export default function Links() {
   return (
     <div className="cards-container">
       <button 
@@ -8,7 +8,10 @@ export default function Links () {
         className="card" 
         onClick={() => window.location.assign('/seccion-1')}
       >
-        <img src='/icons/direccion.png' alt="Sección 1" />
+        <div className="card-content">
+          <img src='/icons/direccion.png' alt="Sección 1" />
+          <p>Sección 1</p>
+        </div>
       </button>
 
       <button 
@@ -16,7 +19,10 @@ export default function Links () {
         className="card" 
         onClick={() => window.location.assign('/seccion-2')}
       >
-        <img src='/icons/llave.png' alt="Sección 2" />
+        <div className="card-content">
+          <img src='/icons/llave.png' alt="Sección 2" />
+          <p>Sección 2</p>
+        </div>
       </button>
 
       <button 
@@ -24,9 +30,11 @@ export default function Links () {
         className="card" 
         onClick={() => window.location.assign('/seccion-3')}
       >
-        <img src='/icons/comida.png' alt="Sección 3" />
+        <div className="card-content">
+          <img src='/icons/comida.png' alt="Sección 3" />
+          <p>Sección 3</p>
+        </div>
       </button>
     </div>
   );
 };
-

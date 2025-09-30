@@ -1,0 +1,44 @@
+/* BotonAtras.css */
+.boton-atras {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 20px; /* espacio desde el borde */
+}
+
+.boton-atras:hover {
+  color: #555;
+}
+.boton-atras:focus {
+  outline: 2px solid #555;
+}
+/* Calendario.css */
+.calendar-container {
+  padding: 20px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* mantiene el título centrado */
+  position: relative; /* para usar posición absoluta del botón */
+  margin-bottom: 20px;
+}
+
+.calendar-title {
+  margin: 0;
+  font-size: 24px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.calendar-header .boton-atras {
+  position: absolute;
+  left: 0;   /* pega el botón a la izquierda */
+  margin-left: 20px; /* margen desde el borde */
+}

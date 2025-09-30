@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Information.css';
 
-
 const sections = [
   {
     id: 1,
@@ -21,18 +20,6 @@ const sections = [
     image: '/img/images.jpg',
     title: 'Cómo moverse',
     link: '/info/movilidad',
-  },
-  {
-    id: 4,
-    image: '/img/images.jpg',
-    title: 'Informacion futura',
-    link: '/info/atencion',
-  },
-  {
-    id: 5,
-    image: '/img/images.jpg',
-    title: 'Informacion futura',
-    link: '/info/atencion',
   }
 ];
 
@@ -41,12 +28,8 @@ export default function Information() {
   const containerRef = useRef(null);
   const intervalRef = useRef(null);
   const navigate = useNavigate();
-  const handleClick = () => navigate('/');
 
-  const visibleCards = () => {
-    const width = window.innerWidth;
-    return width < 768 ? 1 : 3;
-  };
+  const visibleCards = () => (window.innerWidth < 768 ? 1 : 3);
 
   const scrollToIndex = useCallback((index) => {
     const container = containerRef.current;
@@ -63,25 +46,19 @@ export default function Information() {
     const total = sections.length;
     const cardsVisible = visibleCards();
 
-    const startAutoSlide = () => {
-      intervalRef.current = setInterval(() => {
-        setCurrentIndex((prev) => {
-          const nextIndex = (prev + 1) % (total - cardsVisible + 1);
-          scrollToIndex(nextIndex);
-          return nextIndex;
-        });
-      }, 4000);
-    };
-
-    startAutoSlide();
+    intervalRef.current = setInterval(() => {
+      setCurrentIndex((prev) => {
+        const nextIndex = (prev + 1) % (total - cardsVisible + 1);
+        scrollToIndex(nextIndex);
+        return nextIndex;
+      });
+    }, 4000);
 
     return () => clearInterval(intervalRef.current);
   }, [scrollToIndex]);
 
   useEffect(() => {
-    const handleResize = () => {
-      scrollToIndex(0);
-    };
+    const handleResize = () => scrollToIndex(0);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [scrollToIndex]);
@@ -91,7 +68,6 @@ export default function Information() {
       <div className="info-header">
         <h2>Información que necesitas</h2>
         <a href="/info/ver-mas" className="see-more">Ver más</a>
-        <button onClick={handleClick}>Ver mas</button>
       </div>
 
       <div className="info-container" ref={containerRef}>
