@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+
 import './Information.css';
 
 const sections = [
@@ -27,7 +27,6 @@ export default function Information() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const containerRef = useRef(null);
   const intervalRef = useRef(null);
-  const navigate = useNavigate();
 
   const visibleCards = () => (window.innerWidth < 768 ? 1 : 3);
 

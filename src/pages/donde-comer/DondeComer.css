@@ -1,52 +1,110 @@
+/* ============================
+   PALETA Y VARIABLES
+============================ */
+:root {
+  --color-primary: #A73888;
+  --color-secondary: #D72390;
+  --color-bg: #fff;
+  --color-bg-secondary: #f7f7f7;
+  --color-text-primary: #242424;
+  --color-text-secondary: #6A6A6A;
+  --color-text-alt: #fff;
+  --radius: 12px;
+  --font-family: 'Raleway', sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+}
+
+/* ============================
+   CONTENEDOR PRINCIPAL
+============================ */
 .comer-container {
-  padding: 40px 20px;
+  padding: 4rem 5%;
   max-width: 1200px;
   margin: 0 auto;
+  font-family: var(--font-family);
 }
 
+/* ============================
+   TITULO
+============================ */
 .titulo {
   text-align: center;
-  font-size: 2rem;
-  margin-bottom: 20px;
-  color: #333;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 auto 2rem auto;
 }
 
-/* filtros */
-.comer-filtros {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.filtro-btn {
-  background: #eee;
+/* ============================
+   BOTON ATRÁS
+============================ */
+.btn-atras {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-text-alt);
   border: none;
-  padding: 10px 18px;
-  margin: 5px;
-  border-radius: 20px;
-  font-size: 0.95rem;
+  border-radius: 25px;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
+  display: inline-block;
+  text-align: center;
+  margin-bottom: 2rem;
 }
 
-.filtro-btn:hover {
-  background: #ddd;
+.btn-atras:hover {
+  background: linear-gradient(135deg, #8c3174, #c2197f);
+  transform: scale(1.05);
 }
 
-.filtro-btn.activo {
-  background: #333;
-  color: #fff;
+/* ============================
+   FILTROS
+============================ */
+.comer-filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
 
-/* grid */
+.comer-filtros .filtro-btn {
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-primary);
+  border-radius: 25px;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.comer-filtros .filtro-btn:hover,
+.comer-filtros .filtro-btn.activo {
+  background: var(--color-primary);
+  color: var(--color-text-alt);
+  transform: scale(1.05);
+}
+
+
+/* ============================
+   GRID DE TARJETAS
+============================ */
 .comer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
 }
 
+/* TARJETAS */
 .comer-card {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius);
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   padding: 20px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -60,26 +118,82 @@
 .comer-card h2 {
   font-size: 1.3rem;
   margin-bottom: 10px;
-  color: #222;
+  color: var(--color-text-primary);
 }
 
 .comer-card p {
   font-size: 0.95rem;
   margin: 6px 0;
-  color: #555;
-}
-/* Botón Atrás */
-.btn-atras {
-  background: #2c3e50;
-  color: #fff;
-  border: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background 0.3s;
+  color: var(--color-text-secondary);
 }
 
-.btn-atras:hover {
-  background: #34495e;
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+  .comer-container {
+    padding: 2rem 3%;
+  }
+
+  .titulo {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filtro-btn {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .comer-grid {
+    gap: 15px;
+  }
+
+  .comer-card h2 {
+    font-size: 1.2rem;
+  }
+
+  .comer-card p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Contenedor principal */
+.donde-comer-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem; /* espacio entre las cards */
+  justify-content: center;
+  padding: 1rem;
+  background-color: #f9f9f9;
+}
+
+/* Cada card */
+.donde-comer-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 1rem;
+  width: 280px; /* tamaño fijo para que queden prolijas */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover efecto */
+.donde-comer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Nombre del lugar */
+.donde-comer-card h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* Texto dentro de la card */
+.donde-comer-card p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #555;
 }

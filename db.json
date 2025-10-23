@@ -1,0 +1,6 @@
+{
+  "atractivos": [
+    { "id": 1, "nombre": "Plaza de la Cruz", "descripcion": "Plaza central de Balcarce" },
+    { "id": 2, "nombre": "Museo Fangio", "descripcion": "Museo del automovilismo" }
+  ]
+}

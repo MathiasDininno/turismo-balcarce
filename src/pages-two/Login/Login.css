@@ -1,0 +1,49 @@
+/* src/page-two/Login/Login.css */
+.login-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: var(--font-family);
+}
+
+.login-container h2 {
+  text-align: center;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-container input {
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-primary);
+  font-size: 1rem;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+}
+
+.login-container button {
+  padding: var(--space-2);
+  background-color: var(--color-primary);
+  color: var(--color-text-alt);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-container button:hover {
+  background-color: var(--color-secondary);
+}

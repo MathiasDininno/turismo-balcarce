@@ -1,5 +1,5 @@
-// Alojamientos.jsx
-import React, { useState } from "react";
+// AlojamientosCards.jsx
+import { useState } from "react";
 import { NavLink, useParams } from "react-router-dom";
 import { alojamientos } from "./AlojamientoData";
 import "./Alojamientos.css";
@@ -15,11 +15,10 @@ const categorias = [
   "Otros",
 ];
 
-export default function Alojamientos() {
+export default function AlojamientosCards() {
   const { categoria } = useParams();
   const [selected, setSelected] = useState(null);
 
-  // Normalizamos la categoría seleccionada
   const nombreCategoria = categoria
     ? categoria.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
     : null;
@@ -31,9 +30,9 @@ export default function Alojamientos() {
     : [];
 
   return (
-    <div className="alojamientos-layout">
-      {/* Sidebar con filtros */}
-      <aside className="sidebar">
+    <div className="ac-layout">
+      {/* Sidebar */}
+      <aside className="ac-sidebar">
         <h2>Categorías</h2>
         <ul>
           {categorias.map((cat) => (
@@ -41,7 +40,7 @@ export default function Alojamientos() {
               <NavLink
                 to={`/alojamiento/${cat.toLowerCase().replace(/\s+/g, "-")}`}
                 className={({ isActive }) =>
-                  isActive ? "sidebar-link active" : "sidebar-link"
+                  isActive ? "ac-sidebar-link ac-active" : "ac-sidebar-link"
                 }
               >
                 {cat}
@@ -51,23 +50,24 @@ export default function Alojamientos() {
         </ul>
       </aside>
 
-      {/* Contenido dinámico */}
-      <main className="alojamientos-content">
+      {/* Contenido */}
+      <main className="ac-content">
         {nombreCategoria ? (
           <>
-            <h1>{nombreCategoria}</h1>
-            <div className="cards-grid">
+            <h1 className="ac-category-title">{nombreCategoria}</h1>
+            <div className="ac-cards-grid">
               {filtrados.map((item) => (
-                <div
-                  key={item.id}
-                  className="card"
-                  onClick={() => setSelected(item)}
-                >
-                  <div className="card-img-container">
-                    <img src={item.img} alt={item.nombre} className="card-img" />
-                    <h3 className="card-title">{item.nombre}</h3>
+                <div key={item.id} className="ac-card">
+                  <div className="ac-card-img-container">
+                    <img src={item.img} alt={item.nombre} className="ac-card-img" />
                   </div>
-                  {item.descripcion && <p className="card-desc">{item.descripcion}</p>}
+                  <h3 className="ac-card-title">{item.nombre}</h3>
+                  <button
+                    className="ac-card-btn"
+                    onClick={() => setSelected(item)}
+                  >
+                    Ver más
+                  </button>
                 </div>
               ))}
             </div>
@@ -76,22 +76,38 @@ export default function Alojamientos() {
           <h2>Seleccione una categoría</h2>
         )}
 
-        {/* MODAL */}
+        {/* Modal */}
         {selected && (
-          <div className="modal-overlay" onClick={() => setSelected(null)}>
-            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-              <button className="modal-close" onClick={() => setSelected(null)}>
+          <div
+            className="ac-modal-overlay"
+            onClick={() => setSelected(null)}
+          >
+            <div
+              className="ac-modal-content"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="ac-modal-close"
+                onClick={() => setSelected(null)}
+              >
                 ✖
               </button>
-              <img src={selected.img} alt={selected.nombre} className="modal-img" />
-              <h3>{selected.nombre}</h3>
-              {selected.descripcion && <p>{selected.descripcion}</p>}
-              {selected.telefono && <p>Tel: {selected.telefono}</p>}
-              {selected.wsp && <p>WSP: {selected.wsp}</p>}
-              {selected.email && <p>Email: {selected.email}</p>}
-              {selected.fb && <p>FB: {selected.fb}</p>}
-              {selected.ig && <p>IG: {selected.ig}</p>}
-              {selected.obs && <p>{selected.obs}</p>}
+              <img
+                src={selected.img}
+                alt={selected.nombre}
+                className="ac-modal-img"
+              />
+              <h3 className="ac-modal-title">{selected.nombre}</h3>
+              {selected.descripcion && (
+                <p className="ac-modal-desc">{selected.descripcion}</p>
+              )}
+              <div className="ac-modal-contact">
+                {selected.telefono && <p>Tel: {selected.telefono}</p>}
+                {selected.wsp && <p>WSP: {selected.wsp}</p>}
+                {selected.email && <p>Email: {selected.email}</p>}
+                {selected.fb && <p>FB: {selected.fb}</p>}
+                {selected.ig && <p>IG: {selected.ig}</p>}
+              </div>
             </div>
           </div>
         )}

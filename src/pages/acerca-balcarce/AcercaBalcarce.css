@@ -7,8 +7,9 @@
 .hero {
   position: relative;
   width: 100%;
-  height: 65vh; /* un poco más alto para mayor impacto */
+  height: 65vh; /* altura principal */
   overflow: hidden;
+  padding-top: calc(3rem + env(safe-area-inset-top)); /* evita choque con nav */
 }
 
 .hero-img {
@@ -19,7 +20,7 @@
 
 .hero-text {
   position: absolute;
-  top: 50%;
+  top: 60%; /* un poco más abajo para separar del nav */
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;
@@ -40,28 +41,29 @@
 .info-section {
   display: flex;
   flex-direction: column;
-  gap: 8vh; /* más espacio entre secciones */
+  gap: 8vh; /* espacio entre secciones */
   padding: 5vh 5%;
 }
 
 .info-item {
   display: flex;
   flex-direction: row;
-  gap: 5%; /* más espacio entre imagen y texto */
+  gap: 5%; /* espacio entre imagen y texto */
   align-items: center;
 }
 
 .info-item img {
-  width: 62%; /* imagen más grande */
+  width: 62%;
   height: 28rem;
   border-radius: 8px;
+  object-fit: cover;
 }
 
 .info-text {
-  width: 40%; /* texto más tirado al costado */
+  width: 40%;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* centra verticalmente */
+  justify-content: center;
 }
 
 .info-text h2 {
@@ -74,7 +76,7 @@
   line-height: 1.6;
 }
 
-/* Responsive */
+/* Responsive info */
 @media (max-width: 1024px) {
   .info-item img {
     width: 60%;
@@ -113,5 +115,95 @@
 
   .info-text p {
     font-size: 3.5vw;
+  }
+}
+
+/* ===== Header con botón ===== */
+.section-header {
+  position: relative; /* para el botón */
+  display: flex;
+  justify-content: center; /* título centrado en desktop */
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-header .boton-atras {
+  position: absolute;
+  left: 0;        /* izquierda en desktop */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Título de la sección */
+.section-title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #242424;
+  text-align: center;
+}
+
+/* Responsive botón y título */
+@media (max-width: 768px) {
+  .section-header {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .section-header .boton-atras {
+    position: static;
+    transform: none;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    text-align: left;
+    font-size: 2rem;
+  }
+
+  .hero-text p {
+    text-align: left;
+    font-size: 3vw;
+  }
+}
+
+/* Texto descriptivo */
+.hero-text p {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #6A6A6A;
+  margin-top: 0.5rem;
+}
+/* Ajustes para mobile */
+@media (max-width: 768px) {
+  .section-header {
+    flex-direction: column; /* botón encima del título */
+    justify-content: center;
+    align-items: center;
+  }
+
+  .section-header .boton-atras {
+    position: static; /* ya no necesita absolute */
+    transform: none;
+    margin-bottom: 0.5rem; /* espacio entre botón y título */
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 6vw;
+  }
+
+  .hero-text {
+    position: static;
+    transform: none;
+    margin-top: 0.5rem;
+    text-align: center;
+    text-shadow: none; /* elimina sombra en mobile */
+  }
+
+  .hero-text p {
+    font-size: 3vw;
+    color: #6A6A6A;
   }
 }

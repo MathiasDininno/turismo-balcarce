@@ -1,0 +1,49 @@
+/* src/page-two/Register/Register.css */
+.register-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: var(--font-family);
+}
+
+.register-container h2 {
+  text-align: center;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.register-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.register-container input {
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-primary);
+  font-size: 1rem;
+}
+
+.register-container input:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+}
+
+.register-container button {
+  padding: var(--space-2);
+  background-color: var(--color-primary);
+  color: var(--color-text-alt);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.register-container button:hover {
+  background-color: var(--color-secondary);
+}

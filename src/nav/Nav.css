@@ -194,3 +194,59 @@
     color: var(--color-text-alt);
   }
 }
+
+@media (max-width: 1005px) {
+  .navbar-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* ocupa toda la pantalla */
+    background-color: var(--color-primary);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-top: 5rem; /* deja espacio para el logo */
+    display: none;
+    z-index: 9999; /* se asegura de estar sobre todo */
+  }
+
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .navbar-item {
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .navbar-item a,
+  .navbar-item button {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    color: var(--color-text-alt);
+    background: none;
+    border: none;
+  }
+
+  .navbar-item a:hover,
+  .navbar-item button:hover {
+    background-color: var(--color-secondary);
+  }
+
+  .submenu {
+    width: 100%;
+    background-color: var(--color-bg-secondary);
+  }
+
+  .submenu li a {
+    padding: var(--space-2) var(--space-4);
+    color: var(--color-text-primary);
+  }
+
+  .navbar-hamburger {
+    display: flex;
+    z-index: 10000; /* botón encima del menú */
+  }
+}

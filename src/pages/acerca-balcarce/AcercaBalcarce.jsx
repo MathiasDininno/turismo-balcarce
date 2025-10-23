@@ -1,22 +1,28 @@
 import React from "react";
 import "./AcercaBalcarce.css";
+import BotonAtras from "../../components/BotonAtras";
 
 export default function AcercaBalcarce() {
   return (
     <div className="acerca-container">
       {/* Hero */}
       <section className="hero">
-        <img src="/img/Balcarce.jpg" alt="Balcarce" className="hero-img" />
+        <div className="hero-header">
+          <div className="section-header">
+            <BotonAtras ruta="/" />
+            <h1 className="section-title">Acerca de Balcarce</h1>
+          </div>
+        </div>
         <div className="hero-text">
-          <h1>Acerca de Balcarce</h1>
           <p>Descubrí la naturaleza, cultura y automovilismo de nuestra ciudad</p>
         </div>
       </section>
 
+
       {/* Secciones */}
       <section className="info-section">
         <div className="info-item">
-          <img src="/img/Autodromo-Balcarce.jpg" alt="Naturaleza y aventura" />
+          <img src="/fotos-web-2025/AcercaBalcarce/Naturaleza/Escalada.JPG" alt="Naturaleza y aventura" />
           <div className="info-text">
             <h2>Naturaleza y aventura</h2>
             <p>
@@ -35,11 +41,11 @@ export default function AcercaBalcarce() {
               de Fórmula 1, con Museo Fangio y Autódromo que llevan su nombre.
             </p>
           </div>
-          <img src="/img/Autodromo-Balcarce.jpg" alt="Automovilismo" />
+          <img src="/fotos-web-2025/AcercaBalcarce/Automovilismo/automovilismo.jpg" alt="Automovilismo" />
         </div>
 
         <div className="info-item">
-          <img src="/img/Autodromo-Balcarce.jpg" alt="Gastronomía" />
+          <img src="/fotos-web-2025/AcercaBalcarce/Gastronomia/PostreBalcarce.jpg" alt="Gastronomía" />
           <div className="info-text">
             <h2>Gastronomía</h2>
             <p>
@@ -59,11 +65,11 @@ export default function AcercaBalcarce() {
               innovador y valor histórico-cultural.
             </p>
           </div>
-          <img src="/img/Autodromo-Balcarce.jpg" alt="Arquitectura" />
+          <img src="/fotos-web-2025/AcercaBalcarce/Arquitectura/matadero.jpg" alt="Arquitectura" />
         </div>
 
         <div className="info-item">
-          <img src="/img/Autodromo-Balcarce.jpg" alt="Pueblos turísticos" />
+          <img src="/fotos-web-2025/AcercaBalcarce/PueblosTuristicos/LosPinos.jpg" alt="Pueblos turísticos" />
           <div className="info-text">
             <h2>Pueblos Turísticos de Los Pinos y San Agustín</h2>
             <p>

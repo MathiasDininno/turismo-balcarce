@@ -1,0 +1,37 @@
+/* src/components/leaflet.css */
+.map-wrapper {
+  width: 90%;          /* ancho proporcional */
+  max-width: 1000px;   /* opcional, para desktop */
+  height: 550px;       /* altura deseada del mapa */
+  margin: 2rem auto;   /* centrado con margen */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .map-wrapper {
+    height: 300px;     /* tamaño móvil */
+  }
+}
+
+/* Leaflet se adapta al contenedor */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+.map-wrapper {
+  width: 100%;           /* ocupar todo el ancho posible */
+  max-width: 1200px;     /* opcional, para no exagerar en pantallas enormes */
+  height: 600px;         /* altura grande para que se vea bien */
+  margin: 2rem auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Leaflet siempre debe llenar el contenedor */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}

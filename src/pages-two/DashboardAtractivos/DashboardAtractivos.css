@@ -1,0 +1,85 @@
+/* src/pages-two/DashboardAtractivos/DashboardAtractivos.css */
+.dashboard-atractivos {
+  padding: 20px;
+  background-color: #f9f9f9; /* Fondo suave */
+  border-radius: 8px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dashboard-atractivos h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.atractivo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.atractivo-form input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.atractivo-form button {
+  padding: 8px 16px;
+  background-color: #0077cc; /* Color principal */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.atractivo-form button:hover {
+  background-color: #005fa3;
+}
+
+.atractivo-list {
+  list-style: none;
+  padding: 0;
+}
+
+.atractivo-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.atractivo-list .acciones button {
+  margin-left: 5px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.atractivo-list .acciones button:first-child {
+  background-color: #ffa500; /* Editar */
+  color: white;
+}
+
+.atractivo-list .acciones button:first-child:hover {
+  background-color: #cc8400;
+}
+
+.atractivo-list .acciones button:last-child {
+  background-color: #e74c3c; /* Eliminar */
+  color: white;
+}
+
+.atractivo-list .acciones button:last-child:hover {
+  background-color: #c0392b;
+}

@@ -1,6 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./QueHacer.css";
+import BotonAtras from "../../components/BotonAtras";
+
 
 export default function QueHacer() {
   const navigate = useNavigate();
@@ -10,50 +12,52 @@ export default function QueHacer() {
       id: 1,
       titulo: "Atractivos",
       descripcion: "Breve intro sobre los atractivos de Balcarce.",
-      img: "https://via.placeholder.com/400x250",
+      img: "/fotos-web-2025/atractivos/Anfiteatro/Anfiteatro.jpg",
       link: "/atractivos",
     },
     {
       id: 2,
       titulo: "Dónde comer",
       descripcion: "Restaurantes, parrillas, pizzerías y heladerías.",
-      img: "https://via.placeholder.com/400x250",
+      img: "/fotos-web-2025/atractivos/Anfiteatro/Anfiteatro.jpg",
       link: "/donde-comer",
     },
     {
       id: 3,
       titulo: "Guías Turísticos",
       descripcion: "Contactos y tipos de recorridos guiados.",
-      img: "https://via.placeholder.com/400x250",
+      img: "/fotos-web-2025/atractivos/Anfiteatro/Anfiteatro.jpg",
       link: "/guias-turisticos",
     },
     {
       id: 4,
       titulo: "Excursiones",
       descripcion: "Trekking, cabalgatas, paravela, actividades al aire libre.",
-      img: "https://via.placeholder.com/400x250",
+      img: "/fotos-web-2025/atractivos/Anfiteatro/Anfiteatro.jpg",
       link: "/excursiones",
     },
     {
       id: 5,
       titulo: "Postre Balcarce y Regionales",
       descripcion: "Postres típicos, alfajores y productos regionales.",
-      img: "https://via.placeholder.com/400x250",
+      img: "/fotos-web-2025/atractivos/Anfiteatro/Anfiteatro.jpg",
       link: "/postre-balcarce",
     },
     {
       id: 6,
       titulo: "Calendario de eventos",
       descripcion: "Agenda de festivales, ferias y eventos especiales.",
-      img: "https://via.placeholder.com/400x250",
+      img: "/fotos-web-2025/atractivos/Anfiteatro/Anfiteatro.jpg",
       link: "/calendario-eventos",
     },
   ];
 
   return (
     <div className="quehacer-container">
-      <h1 className="titulo">¿Qué hacer en Balcarce?</h1>
-
+      <div className="quehacer-header">
+        <BotonAtras />
+        <h1 className="titulo">¿Qué hacer en Balcarce?</h1>
+      </div>
       <section className="quehacer-section">
         {secciones.map((item, index) => (
           <div

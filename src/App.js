@@ -24,6 +24,12 @@ import QueHacer from "./pages/que-hacer/QueHacer.jsx";
 import Gastronomia from "./pages/gastronomia/Gastronomia.jsx";
 import CalendarioEventos from "./pages/calendario/Calendario.jsx";
 
+// PagesTwo
+import Dashboard from "./pages-two/Dashboard/Dashboard.jsx";
+import Login from "./pages-two/Login/Login.jsx";
+import Register from "./pages-two/Register/Register.jsx";
+import PrivateRoute from "./pages-two/private/PrivateRoute.jsx";
+
 function App() {
   return (
     <div className="app-container">
@@ -58,6 +64,20 @@ function App() {
           <Route path="/alojamiento" element={<Alojamientos />}>
             <Route path=":categoria" element={<Alojamientos />} />
           </Route>
+
+
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/dashboard"
+            element={
+              <PrivateRoute>
+                <Dashboard />
+              </PrivateRoute>
+            }
+          />
+
+
         </Routes>
       </main>
       <Footer />

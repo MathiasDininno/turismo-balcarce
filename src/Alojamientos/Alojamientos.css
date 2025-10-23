@@ -1,4 +1,6 @@
-/* Paleta de Balcarce */
+/* ============================
+   PALETA BALCARCE
+============================ */
 :root {
   --color-primary: #A73888;
   --color-secondary: #D72390;
@@ -7,22 +9,21 @@
   --color-text-primary: #242424;
   --color-text-secondary: #6A6A6A;
   --color-text-alt: #fff;
-  --font-family: 'Raleway', sans-serif;
   --radius: 12px;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
 }
 
-/* Layout principal */
-.alojamientos-layout {
+/* ============================
+   LAYOUT GENERAL
+============================ */
+.ac-layout {
   display: flex;
   gap: 2rem;
-  padding: var(--space-6);
+  padding: 2rem;
   flex-wrap: wrap;
 }
 
 /* Sidebar */
-.sidebar {
+.ac-sidebar {
   width: 220px;
   flex-shrink: 0;
   background: var(--color-bg-secondary);
@@ -31,18 +32,18 @@
   height: fit-content;
 }
 
-.sidebar h2 {
+.ac-sidebar h2 {
   margin-bottom: 1rem;
   color: var(--color-primary);
 }
 
-.sidebar ul {
+.ac-sidebar ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.sidebar-link {
+.ac-sidebar-link {
   display: block;
   padding: 0.7rem 1rem;
   margin-bottom: 0.5rem;
@@ -54,90 +55,87 @@
   transition: all 0.3s;
 }
 
-.sidebar-link:hover,
-.sidebar-link.active {
+.ac-sidebar-link:hover,
+.ac-sidebar-link.ac-active {
   background: var(--color-secondary);
 }
 
-/* Contenedor de cards */
-.alojamientos-content {
+/* ============================
+   CARDS GRID
+============================ */
+.ac-content {
   flex: 1;
 }
 
-/* Grid de cards */
-.cards-grid {
+.ac-category-title {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+}
+
+.ac-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
-@media (max-width: 1024px) {
-  .cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .alojamientos-layout {
-    flex-direction: column;
-  }
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Card individual */
-.card {
-  background: var(--color-bg-secondary);
+/* Card */
+.ac-card {
+  background: var(--color-bg);
   border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   text-align: center;
-  transition: transform 0.3s;
-  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.card:hover {
+.ac-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
 }
 
-/* Imagen */
-.card-img-container {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-img {
+.ac-card-img-container {
   width: 100%;
   height: 200px;
+  overflow: hidden;
+}
+
+.ac-card-img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.5s;
 }
 
-.card:hover .card-img {
-  transform: scale(1.05);
-}
-
-/* Título debajo de la imagen */
-.card-title {
-  padding: 0.5rem 1rem;
+.ac-card-title {
+  font-size: 1.2rem;
   font-weight: 600;
-  font-size: 1rem;
   color: var(--color-text-primary);
-  background: var(--color-bg-secondary);
-  text-align: center;
+  margin: 1rem 0;
 }
 
-/* Descripción */
-.card-desc {
-  padding: 0.5rem 1rem 1rem 1rem;
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
+.ac-card-btn {
+  background: var(--color-primary);
+  color: var(--color-text-alt);
+  border: none;
+  padding: 0.7rem 1rem;
+  margin: 1rem auto;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 80%;
 }
 
-/* Modal */
-.modal-overlay {
+.ac-card-btn:hover {
+  background: var(--color-secondary);
+}
+
+/* ============================
+   MODAL
+============================ */
+.ac-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -150,46 +148,61 @@
   z-index: 999;
 }
 
-.modal-content {
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
+.ac-modal-content {
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
   width: 90%;
   max-width: 500px;
   position: relative;
   text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  animation: fadeIn 0.3s ease;
 }
 
-.modal-img {
+.ac-modal-img {
   width: 100%;
   max-height: 250px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 15px;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
 }
 
-.modal-close {
+.ac-modal-title {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.ac-modal-desc {
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.ac-modal-close {
   position: absolute;
-  top: 10px;
-  right: 15px;
+  top: 0.7rem;
+  right: 1rem;
   background: none;
   border: none;
-  font-size: 20px;
+  font-size: 1.5rem;
   cursor: pointer;
+  color: var(--color-primary);
 }
 
-.card-desc {
-  padding: var(--space-4);
-  color: var(--color-text-primary);
-  font-size: 0.9rem;
-
-  display: -webkit-box;          /* necesario para el recorte por líneas */
-  -webkit-box-orient: vertical;  /* orientación vertical */
-  -webkit-line-clamp: 2;         /* máximo de líneas */
-
-  line-clamp: 2;                 /* estándar CSS para compatibilidad futura */
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+  .ac-layout {
+    flex-direction: column;
+  }
+  .ac-sidebar {
+    width: 100%;
+  }
+}

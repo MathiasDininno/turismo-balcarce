@@ -1,34 +1,82 @@
-/* Contenedor principal */
+/* ============================
+   PALETA BALCARCE
+============================ */
+:root {
+  --color-primary: #A73888;
+  --color-secondary: #D72390;
+  --color-bg: #fff;
+  --color-bg-secondary: #f7f7f7;
+  --color-text-primary: #242424;
+  --color-text-secondary: #6A6A6A;
+  --color-text-alt: #fff;
+  --radius: 12px;
+  --font-family: 'Raleway', sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+}
+
+/* ============================
+   CONTENEDOR PRINCIPAL
+============================ */
 .atractivos-container {
-  padding: 2rem;
+  padding: var(--space-6);
   max-width: 1200px;
   margin: 0 auto;
+  font-family: var(--font-family);
 }
 
-/* Título */
-.atractivos-title {
-  text-align: center;
+/* HEADER */
+.section-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 3rem 0 1.5rem 0;
+}
+
+.section-header .boton-atras {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.section-title {
   font-size: 2.5rem;
-  margin-bottom: 2rem;
-  color: #333;
   font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
 }
 
-/* Botones de filtros */
+.intro-text {
+  max-width: 70%;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* ============================
+   FILTROS
+============================ */
 .atractivos-filtros {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
 
 .filtro-btn {
-  padding: 0.6rem 1.2rem;
-  border: 2px solid #7b2cbf;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-primary);
   border-radius: 25px;
   background: transparent;
-  color: #7b2cbf;
+  color: var(--color-primary);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -36,61 +84,111 @@
 
 .filtro-btn:hover,
 .filtro-btn.active {
-  background: #7b2cbf;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-text-alt);
   transform: scale(1.05);
 }
 
-/* Grid de cards */
-/* --- Cards --- */
-.atractivos-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+/* ============================
+   CARDS CRUZADAS
+============================ */
+.atractivos-cards-cross {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  text-align: center;
+  gap: var(--space-6);
+}
+
+.atractivos-card-cross {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.atractivos-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+.atractivos-card-cross.img-left {
+  flex-direction: row;
 }
 
-.atractivos-card-img img {
+.atractivos-card-cross.img-right {
+  flex-direction: row-reverse;
+}
+
+.atractivos-card-img-cross {
+  flex: 1 1 60%;
+  position: relative;
+  overflow: hidden;
+  max-height: 350px;
+}
+
+.atractivos-card-img-cross img {
   width: 100%;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
-}
-
-/* --- Botón Ver más (centrado, usando estilos globales de botones) --- */
-.btn-vermas {
-  margin: 1rem auto 0 auto; /* centra el botón */
+  transition: transform 0.4s ease;
   display: block;
 }
 
-/* --- Botones de filtro (usando estilos globales) --- */
-.filtro-btn {
-  margin: 0.5rem;
+.atractivos-card-cross:hover .atractivos-card-img-cross img {
+  transform: scale(1.05);
 }
 
-.filtro-btn.active {
-  /* opcional: darle estado activo */
-  filter: brightness(1.1);
+.atractivos-card-info-cross {
+  flex: 1 1 40%;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-bg-secondary);
 }
 
-/* --- Modal (superpuesto y centrado) --- */
+.atractivos-card-info-cross h3 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+
+.atractivos-card-info-cross p {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+/* ===== BOTON VER MÁS CENTRADO ===== */
+.atractivos-btn-vermas-cross {
+  padding: var(--space-2) var(--space-6);
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-text-alt);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+  margin-top: var(--space-2);
+}
+
+.atractivos-btn-vermas-cross:hover {
+  background: linear-gradient(135deg, #8c3174, #c2197f);
+  transform: scale(1.05);
+}
+
+/* ============================
+   MODAL
+============================ */
 .atractivos-modal-overlay {
-  position: fixed; /* clave para que tape toda la pantalla */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,107 +196,47 @@
 }
 
 .atractivos-modal-content {
-  background: #fff;
-  border-radius: 16px;
-  padding: 2rem;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: var(--space-6);
   max-width: 600px;
   width: 90%;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   position: relative;
   animation: fadeInUp 0.3s ease;
+}
+
+.atractivos-modal-content img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: var(--space-4);
+  display: block;
 }
 
 .atractivos-modal-close {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: transparent;
+  top: var(--space-2);
+  right: var(--space-2);
+  background: var(--color-secondary);
+  color: var(--color-text-alt);
   border: none;
-  font-size: 1.5rem;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 1.2rem;
   cursor: pointer;
+  transition: background 0.3s ease;
 }
 
-
-/* Imagen */
-.atractivos-card-img {
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
+.atractivos-modal-close:hover {
+  background: #8c3174;
 }
 
-.atractivos-card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.atractivos-card:hover .atractivos-card-img img {
-  transform: scale(1.1);
-}
-
-/* Texto */
-.atractivos-card h3 {
-  font-size: 1.3rem;
-  margin: 1rem;
-  color: #222;
-}
-
-.atractivos-card p {
-  margin: 0 1rem 1rem;
-  color: #555;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-/* Botón Ver Más */
-
-.btn-vermas {
-  margin: 1rem auto;
-  padding: 0.6rem 1.5rem;
-  border: none;
-  border-radius: 25px;
-  background: linear-gradient(135deg, #7b2cbf, #9d4edd);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: block;
-  text-align: center;
-}
-
-.btn-vermas:hover {
-  background: linear-gradient(135deg, #5a189a, #7b2cbf);
-  transform: scale(1.05);
-}
-
-/* Fondo oscuro del modal */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-/* Contenedor del modal */
-.modal-content {
-  background: #fff;
-  border-radius: 16px;
-  padding: 2rem;
-  max-width: 600px;
-  width: 90%;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  position: relative;
-  animation: fadeInUp 0.3s ease;
-}
-
-/* Animación de entrada */
+/* ANIMACION MODAL */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -210,22 +248,75 @@
   }
 }
 
-/* Botón cerrar */
-.modal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #e63946;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: background 0.3s ease;
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+  .atractivos-card-cross {
+    flex-direction: column !important;
+  }
+
+  .atractivos-card-img-cross,
+  .atractivos-card-info-cross {
+    flex: 1 1 100%;
+  }
+
+  /* HEADER MOBILE: ATRÁS → TÍTULO → DESCRIPCIÓN */
+  .section-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 2rem 0 1rem 0;
+  }
+
+  .section-header .boton-atras {
+    position: static;
+    transform: none;
+    margin-bottom: var(--space-3);
+  }
+
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .intro-text {
+    max-width: 90%;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+.atractivos-card-info-cross .atractivos-btn-vermas-cross {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
+  color: var(--color-text-alt) !important;
 }
 
-.modal-close:hover {
-  background: #b5171b;
+.atractivos-filtros .filtro-btn {
+  border: 2px solid var(--color-primary) !important;
+  background: transparent !important;
+  color: var(--color-primary) !important;
+}
+
+.atractivos-filtros .filtro-btn:hover,
+.atractivos-filtros .filtro-btn.active {
+  background: var(--color-primary) !important;
+  color: var(--color-text-alt) !important;
+}
+.boton-atras {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
+  color: var(--color-text-alt) !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: var(--space-2) var(--space-4) !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  text-align: center !important;
+  display: inline-block !important;
+}
+
+.boton-atras:hover {
+  background: linear-gradient(135deg, #8c3174, #c2197f) !important;
+  transform: scale(1.05) !important;
 }

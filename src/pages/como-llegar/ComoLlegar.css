@@ -1,52 +1,83 @@
+/* ============================
+   CONTENEDOR PRINCIPAL
+============================ */
 .como-llegar-page {
-  width: 100%;
-  font-family: "Arial", sans-serif;
+  padding: var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Raleway', sans-serif;
   color: var(--color-text-primary);
 }
 
-/* Hero */
-.hero {
+/* ============================
+   HEADER (botón "Atrás" y título)
+============================ */
+.section-header {
   position: relative;
-  width: 100%;
-  height: 50vh;
-  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 3rem 0 1.5rem 0;
 }
 
-.hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-title {
+.section-header .boton-atras {
   position: absolute;
-  bottom: 20%;
-  left: 10%;
-  color: white;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: var(--space-2); /* margen lateral igual a Atractivos */
+}
+
+/* ============================
+   TÍTULO
+============================ */
+.section-title {
   font-size: 2.5rem;
   font-weight: 700;
-  text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 2rem;
 }
 
-/* Intro */
+/* ============================
+   TEXTO INTRO
+============================ */
 .intro-text {
-  max-width: 80%;
-  margin: 2rem auto;
+  max-width: 70%;
+  margin: 0 auto 2rem auto;
+  text-align: center;
   font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+/* ============================
+   MAPA
+============================ */
+.map-section {
+  width: 100%;
+  max-width: 1000px;
+  margin: 2rem auto;
   text-align: center;
 }
 
-/* Mapa */
 .map-container {
   width: 90%;
-  max-width: 1000px;
-  margin: 2rem auto;
-  border-radius: 8px;
+  height: 550px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Distancias */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================
+   DISTANCIAS
+============================ */
 .distancias-container {
   max-width: 80%;
   margin: 3rem auto;
@@ -56,6 +87,7 @@
   font-size: 2rem;
   margin-bottom: 1.5rem;
   text-align: center;
+  color: var(--color-primary);
 }
 
 .distancias-container ul {
@@ -67,23 +99,45 @@
 }
 
 .distancias-container li {
-  background: #f5f5f5;
+  background: var(--color-bg-secondary);
   padding: 1rem 1.5rem;
-  border-radius: 6px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   font-size: 1.1rem;
+  color: var(--color-text-primary);
 }
 
-/* Responsive */
+/* ============================
+   RESPONSIVE
+============================ */
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 1.8rem;
-    bottom: 15%;
-    left: 5%;
+  .section-header {
+    flex-direction: column;
+    gap: 1rem;
   }
 
-  .intro-text, .distancias-container {
+  .section-header .boton-atras {
+    position: static;
+    transform: none;
+    margin-left: 0;
+    margin-bottom: var(--space-3);
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .intro-text {
     max-width: 90%;
+    font-size: 1rem;
+  }
+
+  .map-container {
+    height: 300px;
+  }
+
+  .distancias-container h2 {
+    font-size: 1.5rem;
   }
 
   .distancias-container li {

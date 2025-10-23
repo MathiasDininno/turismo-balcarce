@@ -1,13 +1,48 @@
+/* QueHacer.css */
+
+/* Contenedor principal */
 .quehacer-container {
   width: 100%;
   font-family: Arial, sans-serif;
   padding: 4vh 5%;
 }
 
+/* Header con botón y título */
+.quehacer-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5vh;
+}
+
+.quehacer-header .boton-atras {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1em;
+  font-weight: 500;
+  color: #fff;
+  background: #A73888; /* color primario */
+  border: none;
+  border-radius: 12px;
+  padding: 0.5em 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quehacer-header .boton-atras:hover {
+  background: #D72390; /* color secundario */
+}
+
+/* Título */
 .titulo {
   text-align: center;
   font-size: 3vw;
-  margin-bottom: 5vh;
+  margin: 0;
+  font-weight: 700;
+  color: #242424;
 }
 
 /* Cards */
@@ -52,21 +87,23 @@
   line-height: 1.5;
 }
 
-/* Botón */
+/* Botón Ver más con degradado */
 .btn-vermas {
-  align-self: center; /* 👈 centrado dentro de la columna */
+  align-self: center;
   padding: 0.8em 2em;
   border: none;
-  border-radius: 6px;
-  background-color: #0077cc;
-  color: white;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #A73888, #D72390);
+  color: #fff;
+  font-weight: 600;
   font-size: 1em;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .btn-vermas:hover {
-  background-color: #005fa3;
+  background: linear-gradient(135deg, #8c3174, #c2197f);
+  transform: scale(1.05);
 }
 
 /* Modal */
@@ -124,6 +161,21 @@
 
 /* 📱 Celulares */
 @media (max-width: 768px) {
+  .quehacer-header {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .quehacer-header .boton-atras {
+    position: static;
+    transform: none;
+    margin-bottom: 1rem;
+  }
+
+  .titulo {
+    font-size: 6vw;
+  }
+
   .quehacer-item {
     flex-direction: column;
     text-align: center;
@@ -144,7 +196,7 @@
   }
 
   .quehacer-text h2 {
-    font-size: 6vw;
+    font-size: 5vw;
   }
 
   .quehacer-text p {
@@ -152,8 +204,7 @@
   }
 
   .btn-vermas {
-    font-size: 4vw;
+    font-size: 2vw;
     padding: 0.8em 1.5em;
   }
 }
-

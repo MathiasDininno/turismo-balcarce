@@ -1,0 +1,172 @@
+
+/* src/pages-two/Dashboard/Dashboard.css */
+
+/* Importar tipografía */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700&display=swap');
+
+/* === CONTENEDOR GENERAL === */
+.dashboard-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: var(--font-family);
+}
+
+.dashboard-container h2 {
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: var(--space-4);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* === BOTONES DE SECCIONES === */
+.dashboard-sections {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.dashboard-sections button {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-text-alt);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.dashboard-sections button:hover {
+  background: var(--color-secondary);
+}
+
+/* === FORMULARIO AGREGAR === */
+.dashboard-add {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.dashboard-add input {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  transition: border 0.3s ease;
+}
+
+.dashboard-add input:focus {
+  border-color: var(--color-secondary);
+  outline: none;
+}
+
+.dashboard-add button {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-secondary);
+  color: var(--color-text-alt);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.dashboard-add button:hover {
+  background: var(--color-primary);
+}
+
+/* === LISTA DE ITEMS === */
+.items-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.items-list li {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  background: var(--color-bg-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.items-list li strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.items-list button {
+  margin-left: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.items-list button:first-of-type {
+  background: var(--color-primary);
+  color: var(--color-text-alt);
+}
+
+.items-list button:first-of-type:hover {
+  background: var(--color-secondary);
+}
+
+.items-list button:last-of-type {
+  background: #e74c3c;
+  color: var(--color-text-alt);
+}
+
+.items-list button:last-of-type:hover {
+  background: #c0392b;
+}
+
+/* === BOTÓN LOGOUT === */
+.logout-btn {
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius);
+  background: #e74c3c;
+  color: var(--color-text-alt);
+  cursor: pointer;
+  font-size: 1rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .dashboard-sections {
+    flex-direction: column;
+  }
+
+  .items-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .items-list button {
+    width: 100%;
+  }
+}
