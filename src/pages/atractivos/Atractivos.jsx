@@ -23,7 +23,7 @@ export default function Atractivos() {
   return (
     <div className="atractivos-container">
       <div className="section-header">
-        <BotonAtras ruta="/" />
+        <BotonAtras ruta="/Que-hacer" />
         <h1 className="section-title">Atractivos de Balcarce</h1>
       </div>
       {/* Si querés un texto introductorio */}

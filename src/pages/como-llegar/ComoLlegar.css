@@ -54,6 +54,26 @@
 /* ============================
    MAPA
 ============================ */
+
+/* FIX para mapa Leaflet en desktop */
+#map {
+  height: 550px !important;
+  width: 90%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 0;
+}
+
+/* Asegura que el contenedor del mapa no colapse */
+.leaflet-container {
+  min-height: 100%;
+  width: 100%;
+  z-index: 0;
+}
+
+
 .map-section {
   width: 100%;
   max-width: 1000px;

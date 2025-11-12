@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import excursiones from "./ExcursionData"; // Importamos el default export
+import excursiones from "./ExcursionData"; // Importamos los datos
 import "./Excursiones.css";
 import { useNavigate } from "react-router-dom";
 
@@ -7,7 +7,7 @@ const Excursiones = () => {
   const [filter, setFilter] = useState("Todos");
   const navigate = useNavigate();
 
-  // 🔹 Generamos las categorías únicas manualmente para que sea más fácil de entender
+  // 🔹 Generamos las categorías únicas
   const categoriasUnicas = [];
   excursiones.forEach((ex) => {
     if (!categoriasUnicas.includes(ex.categoria)) {
@@ -19,34 +19,32 @@ const Excursiones = () => {
   const categorias = ["Todos", ...categoriasUnicas];
 
   // 🔹 Filtramos excursiones según el filtro seleccionado
-  let filteredExcursiones = [];
-  if (filter === "Todos") {
-    filteredExcursiones = excursiones;
-  } else {
-    filteredExcursiones = excursiones.filter(
-      (ex) => ex.categoria === filter
-    );
-  }
+  const filteredExcursiones =
+    filter === "Todos"
+      ? excursiones
+      : excursiones.filter((ex) => ex.categoria === filter);
 
   return (
-    <div className="excursiones-component">
-      <div className="excursiones-component__header">
+    <div className="excursiones-container">
+      {/* HEADER */}
+      <div className="excursiones-header">
         <button
-          className="excursiones-component__btn-atras"
+          className="excursiones-btn-atras"
           onClick={() => navigate("/que-hacer")}
         >
           ← Atrás
         </button>
-
-        <h1 className="excursiones-component__title">Excursiones</h1>
+        <h1 className="excursiones-title">Excursiones</h1>
       </div>
 
-      <div className="excursiones-component__filtros">
+      {/* FILTROS */}
+      <div className="excursiones-filtros">
         {categorias.map((cat, index) => (
           <button
             key={index}
-            className={`excursiones-component__filtro-btn ${filter === cat ? "active" : ""
-              }`}
+            className={`excursiones-filtro-btn ${
+              filter === cat ? "active" : ""
+            }`}
             onClick={() => setFilter(cat)}
           >
             {cat}
@@ -54,18 +52,19 @@ const Excursiones = () => {
         ))}
       </div>
 
-      <div className="excursiones-component__grid">
+      {/* GRID DE TARJETAS */}
+      <div className="excursiones-grid">
         {filteredExcursiones.map((ex, index) => (
-          <div key={index} className="excursiones-component__card">
-            <h2 className="excursiones-component__nombre">{ex.nombre}</h2>
+          <div key={index} className="excursiones-card">
+            <h2 className="excursiones-card-title">{ex.nombre}</h2>
             {ex.descripcion && (
-              <p className="excursiones-component__detalle">{ex.descripcion}</p>
+              <p className="excursiones-card-text">{ex.descripcion}</p>
             )}
             {ex.duracion && (
-              <p className="excursiones-component__duracion">⏱ {ex.duracion}</p>
+              <p className="excursiones-card-text">⏱ {ex.duracion}</p>
             )}
             {ex.contacto && (
-              <p className="excursiones-component__contacto">
+              <p className="excursiones-card-text">
                 <strong>Tel / Cel:</strong> {ex.contacto}
               </p>
             )}
@@ -73,9 +72,7 @@ const Excursiones = () => {
         ))}
       </div>
     </div>
-
   );
 };
 
 export default Excursiones;
-

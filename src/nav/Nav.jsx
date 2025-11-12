@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Nav.css";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,7 +25,9 @@ export default function Nav() {
   return (
     <nav className="navbar">
       <div className="navbar-logo">
-        <a href="/" onClick={handleLinkClick}>Logo</a>
+        <a href="/" onClick={handleLinkClick}>
+          <img src="/img/LogoBalcarce.svg" alt="Logo Balcarce" className="logo-img" />
+        </a>
       </div>
 
       <div
@@ -128,13 +130,12 @@ export default function Nav() {
             Eventos <span className="arrow">▼</span>
           </button>
           <ul className={`submenu ${submenuOpen.eventos ? "open" : ""}`}>
-            <li><a href="/guia-turistica" onClick={handleLinkClick}>Guía turística</a></li>
-            <li><a href="/eventos-nacionales" onClick={handleLinkClick}>Eventos nacionales</a></li>
+            <li><Link to="/guias-turisticos" onClick={handleLinkClick}>Guía turística</Link></li>
+            {/* <li><Link to="/eventos-nacionales" onClick={handleLinkClick}>Eventos nacionales</Link></li> */}
           </ul>
         </li>
 
         <li className="navbar-item"><a href="/datos-utiles" onClick={handleLinkClick}>Datos útiles</a></li>
-        <li className="navbar-item"><a href="/contacto" onClick={handleLinkClick}>Contacto</a></li>
       </ul>
     </nav>
   );

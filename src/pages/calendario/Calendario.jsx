@@ -1,7 +1,7 @@
 import "./Calendario.css";
 import BotonAtras from "../../components/BotonAtras";
 
-export default function CalendarioEventos() {
+export default function Calendario() {
     return (
         <div className="calendar-container">
             <div className="calendar-header">

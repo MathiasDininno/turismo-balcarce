@@ -4,7 +4,6 @@ import "./App.css";
 import Nav from "./nav/Nav.jsx";
 import Carousel from "./carousel/Carousel.jsx";
 import Visit from "./visit/Visit.jsx";
-import Links from "./headerlinks/Links.jsx";
 import Information from "./information/Information.jsx";
 import Footer from "./footer/Footer.jsx";
 
@@ -30,10 +29,25 @@ import Login from "./pages-two/Login/Login.jsx";
 import Register from "./pages-two/Register/Register.jsx";
 import PrivateRoute from "./pages-two/private/PrivateRoute.jsx";
 
+// Datps útiles
+import DatosUtiles from "./datos-utiles/DatosUtiles.jsx";
+
 function App() {
   return (
     <div className="app-container">
       <Nav />
+
+      {/* Botón flotante de WhatsApp */}
+      <a
+        href="https://wa.me/+5492266495837?text=Hola%20vi%20la%20p%C3%A1gina%20de%20Turismo%20Balcarce%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20atractivos%20y%20excursiones."
+        className="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Enviar WhatsApp"
+      >
+        <img src="/icons/icon-wppx24.png" alt="WhatsApp" className="whatsapp-icon" />
+      </a>
+
       <main className="content">
         <Routes>
           <Route
@@ -42,7 +56,6 @@ function App() {
               <>
                 <Carousel />
                 <Visit data={places} title="Todos los lugares" />
-                <Links />
                 <Information />
               </>
             }
@@ -65,6 +78,9 @@ function App() {
             <Route path=":categoria" element={<Alojamientos />} />
           </Route>
 
+
+          {/* Datos Utiles */}
+          <Route path="/datos-utiles" element={<DatosUtiles />} />
 
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

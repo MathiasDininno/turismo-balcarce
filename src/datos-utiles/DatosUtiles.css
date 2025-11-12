@@ -1,0 +1,94 @@
+/* Contenedor principal */
+.datos-utiles {
+  background-color: var(--color-bg-secondary); /* gris claro */
+  color: var(--color-text-primary);
+  font-family: Arial, sans-serif;
+  padding: 2rem;
+  line-height: 1.6;
+}
+
+/* Secciones */
+.datos-utiles section {
+  background-color: var(--color-bg); /* blanco */
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--color-primary);
+}
+
+/* Títulos principales */
+.datos-utiles h2 {
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--color-secondary);
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+/* Párrafos */
+.datos-utiles p {
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* Links */
+.datos-utiles a {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-secondary);
+}
+
+.datos-utiles a:hover {
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
+}
+
+/* Texto destacado */
+.datos-utiles strong {
+  color: var(--color-primary);
+}
+
+/* Información General en Cards */
+.informacion-general h2 {
+  margin-bottom: 1.5rem;
+}
+
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--color-bg-secondary); /* gris muy suave */
+  border-left: 4px solid var(--color-secondary);
+  border-radius: 6px;
+  padding: 1.2rem;
+  flex: 1 1 280px; /* flexible y responsive */
+}
+
+.card h3 {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+/* Responsive móvil */
+@media (max-width: 600px) {
+  .info-cards {
+    flex-direction: column;
+  }
+  .card {
+    flex: 1 1 100%;
+  }
+}

@@ -1,22 +1,35 @@
-// Carousel.jsx
-import React from 'react';
-import './Carousel.css';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from "react";
+import "./Carousel.css";
 
 export default function Carousel() {
-    return (
-        <div className="carousel que-hacer-carousel">
-            <div className="carousel-info-box que-hacer-box">
-                <h2 className="titleCarousel">Qué Hacer en Balcarce</h2>
-                <p className="imgCarousel">
-                    Descubrí las actividades más destacadas de la ciudad: atractivos, gastronomía, excursiones, guías turísticos y eventos.
-                </p>
-                <Link to="/que-hacer">
-                    <button className="bg-blue-600 text-white px-4 py-2 rounded mt-4">
-                        Ver más
-                    </button>
-                </Link>
-            </div>
-        </div>
-    );
+  const images = [
+    "/fotos-web-2025/Carrusel/sierra.jpg",
+    "/fotos-web-2025/Carrusel/Viñedos.jpg",
+    "/fotos-web-2025/Carrusel/sierra.jpg"
+  ];
+
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % images.length);
+    }, 4000); // cambia cada 4 segundos
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  return (
+    <div className="carousel-container">
+      {images.map((src, index) => (
+        <div
+          key={index}
+          className={`carousel-slide ${index === current ? "active" : ""}`}
+          style={{ backgroundImage: `url(${src})` }}
+        />
+      ))}
+
+      <div className="carousel-text-box">
+        <h2>Vení a disfrutar de nuestra ciudad</h2>
+      </div>
+    </div>
+  );
 }

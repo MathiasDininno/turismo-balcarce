@@ -2,13 +2,13 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./GuiasTuristicos.css";
 
-export default function Guias() {
+export default function GuiasTuristicos() {
   const navigate = useNavigate();
 
   return (
     <div className="guias-container">
       <div className="guias-header">
-        <button className="btn-atras" onClick={() => navigate("/que-hacer")}>
+        <button className="btn-atras" onClick={() => navigate("/")}>
           ← Atrás
         </button>
         <h1 className="guias-title">Guías Turísticos en Balcarce</h1>

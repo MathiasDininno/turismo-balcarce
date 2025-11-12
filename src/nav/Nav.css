@@ -12,6 +12,13 @@
   border-bottom: 1px solid var(--color-bg-secondary);
 }
 
+.logo-img {
+  height: 80px;
+  width: auto;
+  cursor: pointer;
+}
+
+
 .navbar-logo a {
   color: var(--color-text-alt);
   font-size: 1.5rem;

@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.idea/          # si usás WebStorm o JetBrains
+.vscode/        # si querés ignorar la configuración de VS Code
+

@@ -23,7 +23,7 @@
    CONTENEDOR PRINCIPAL
 ============================ */
 .comer-container {
-  padding: 4rem 5%;
+  padding: var(--space-6);
   max-width: 1200px;
   margin: 0 auto;
   font-family: var(--font-family);
@@ -32,18 +32,18 @@
 /* ============================
    TITULO
 ============================ */
-.titulo {
-  text-align: center;
+.section-title {
   font-size: 2.5rem;
   font-weight: 700;
   color: var(--color-text-primary);
-  margin: 0 auto 2rem auto;
+  text-align: center;
+  margin-bottom: var(--space-4);
 }
 
 /* ============================
    BOTON ATRÁS
 ============================ */
-.btn-atras {
+.boton-atras {
   background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
   color: var(--color-text-alt);
   border: none;
@@ -54,10 +54,10 @@
   transition: all 0.3s ease;
   display: inline-block;
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-4);
 }
 
-.btn-atras:hover {
+.boton-atras:hover {
   background: linear-gradient(135deg, #8c3174, #c2197f);
   transform: scale(1.05);
 }
@@ -65,15 +65,15 @@
 /* ============================
    FILTROS
 ============================ */
-.comer-filtros {
+
+.atractivos-filtros {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-bottom: var(--space-6);
 }
-
-.comer-filtros .filtro-btn {
+.filtro-btn {
   padding: var(--space-2) var(--space-4);
   border: 2px solid var(--color-primary);
   border-radius: 25px;
@@ -83,9 +83,8 @@
   cursor: pointer;
   transition: all 0.3s ease;
 }
-
-.comer-filtros .filtro-btn:hover,
-.comer-filtros .filtro-btn.activo {
+.filtro-btn:hover,
+.filtro-btn.active {
   background: var(--color-primary);
   color: var(--color-text-alt);
   transform: scale(1.05);
@@ -98,102 +97,78 @@
 .comer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  gap: var(--space-4);
 }
 
-/* TARJETAS */
-.comer-card {
+.donde-comer-card {
   background: var(--color-bg);
   border-radius: var(--radius);
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  padding: 20px;
+  padding: var(--space-4);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-
-.comer-card:hover {
-  transform: translateY(-5px);
+.donde-comer-card:hover {
+  transform: scale(1.02);
   box-shadow: 0 6px 16px rgba(0,0,0,0.15);
 }
 
-.comer-card h2 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-  color: var(--color-text-primary);
+.donde-comer-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
 }
 
-.comer-card p {
-  font-size: 0.95rem;
-  margin: 6px 0;
+.donde-comer-card p {
+  font-size: 1rem;
   color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: var(--space-1) 0;
 }
 
-/* ============================
-   RESPONSIVE
-============================ */
 @media (max-width: 768px) {
+  /* Contenedor principal */
   .comer-container {
-    padding: 2rem 3%;
+    padding: var(--space-4);
   }
 
+  /* Título */
   .titulo {
     font-size: 2rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-3);
+  }
+
+  /* Botón Atrás */
+  .boton-atras {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  /* Filtros */
+  .atractivos-filtros {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
   }
 
   .filtro-btn {
-    padding: 0.4rem 1.2rem;
-    font-size: 0.9rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.95rem;
   }
 
+  /* Grid de cards */
   .comer-grid {
-    gap: 15px;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
 
-  .comer-card h2 {
-    font-size: 1.2rem;
+  /* Cards */
+  .donde-comer-card h3 {
+    font-size: 1.3rem;
   }
 
-  .comer-card p {
-    font-size: 0.9rem;
+  .donde-comer-card p {
+    font-size: 0.95rem;
   }
-}
-
-/* Contenedor principal */
-.donde-comer-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem; /* espacio entre las cards */
-  justify-content: center;
-  padding: 1rem;
-  background-color: #f9f9f9;
-}
-
-/* Cada card */
-.donde-comer-card {
-  background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  padding: 1rem;
-  width: 280px; /* tamaño fijo para que queden prolijas */
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-/* Hover efecto */
-.donde-comer-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-}
-
-/* Nombre del lugar */
-.donde-comer-card h3 {
-  margin-top: 0;
-  font-size: 1.2rem;
-  color: #333;
-}
-
-/* Texto dentro de la card */
-.donde-comer-card p {
-  margin: 0.3rem 0;
-  font-size: 0.95rem;
-  color: #555;
 }
